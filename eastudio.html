@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ethichood Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --orange:#ff7a18;
+  --blue:#4facfe;
+  --green:#43e97b;
+  --yellow:#ffc83d;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter,system-ui,sans-serif;
+}
+
+body{
+  background:#07090d;
+  color:#fff;
+  overflow:hidden;
+}
+
+/* HEADER */
+.header{
+  height:72px;
+  padding:0 48px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.header a{
+  padding:10px 22px;
+  border-radius:30px;
+  border:1px solid rgba(255,255,255,.25);
+  color:#fff;
+  text-decoration:none;
+  font-size:14px;
+}
+
+/* SERVICES LAYOUT */
+.services{
+  height:calc(100vh - 72px);
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  padding:24px 48px 80px; /* bottom space for CTA */
+}
+
+/* CARD */
+.service{
+  position:relative;
+  border-radius:22px;
+  padding:46px 40px;
+  overflow:hidden;
+  background-size:cover;
+  background-position:center;
+}
+
+/* OVERLAY */
+.service::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(7,9,13,.85),rgba(7,9,13,.95));
+}
+
+/* CONTENT */
+.service-content{
+  position:relative;
+  z-index:2;
+}
+
+/* BACKGROUNDS */
+.marketing{
+  background-image:url('https://images.unsplash.com/photo-1557804506-669a67965ba0');
+  border-top:4px solid var(--orange);
+}
+.studio{
+  background-image:url('https://images.unsplash.com/photo-1520975916090-3105956dac38');
+  border-top:4px solid var(--blue);
+}
+.finance{
+  background-image:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f');
+  border-top:4px solid var(--green);
+}
+
+/* TEXT */
+.service h2{
+  font-size:34px;
+  font-weight:800;
+  margin-bottom:14px;
+}
+
+.service p{
+  font-size:15px;
+  opacity:.85;
+  max-width:260px;
+  margin-bottom:22px;
+}
+
+/* SUB SERVICES */
+.sub ul{
+  list-style:none;
+}
+
+.sub li{
+  font-size:14px;
+  padding:7px 0;
+}
+
+/* CARD CTA */
+.card-cta{
+  margin-top:22px;
+  display:inline-block;
+  font-size:14px;
+  padding:10px 18px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.35);
+  color:#fff;
+  text-decoration:none;
+}
+
+/* FLOATING BOTTOM CTA */
+.floating-cta{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--yellow);
+  color:#fff;
+  font-weight:800;
+  padding:16px 34px;
+  border-radius:40px;
+  text-decoration:none;
+  font-size:16px;
+  z-index:999;
+  box-shadow:0 20px 40px rgba(0,0,0,.45);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  animation:floatPulse 2.5s infinite;
+}
+
+@keyframes floatPulse{
+  0%{ box-shadow:0 0 0 0 rgba(255,200,61,.6); }
+  70%{ box-shadow:0 0 0 14px rgba(255,200,61,0); }
+  100%{ box-shadow:0 0 0 0 rgba(255,200,61,0); }
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  body{ overflow:auto; }
+  .services{
+    grid-template-columns:1fr;
+    height:auto;
+    padding-bottom:120px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">Ethichood Studio</div>
+  <a href="#">Contact</a>
+</div>
+
+<!-- SERVICES -->
+<section class="services">
+
+  <!-- DIGITAL -->
+  <div class="service marketing">
+    <div class="service-content">
+      <h2>Digital<br>Marketing</h2>
+      <p>Performance-focused digital growth solutions</p>
+      <div class="sub">
+        <ul>
+          <li>SEO & Website Growth</li>
+          <li>Social Media Marketing</li>
+          <li>Google & Meta Ads</li>
+          <li>Website Development</li>
+          <li>CRM & Automation</li>
+          <li>Mobile App Development</li>
+        </ul>
+        <a class="card-cta" href="#">View Case Studies</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDIO -->
+  <div class="service studio">
+    <div class="service-content">
+      <h2>Photoshoot<br>Studio</h2>
+      <p>High-end photography & visual branding</p>
+      <div class="sub">
+        <ul>
+          <li>Product Photography</li>
+          <li>Model & Fashion Shoots</li>
+          <li>Lifestyle Photography</li>
+          <li>Makeup Artist</li>
+          <li>Outdoor Campaign Shoots</li>
+          <li>Studio on Rent</li>
+        </ul>
+        <a class="card-cta" href="#">View Portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINANCE -->
+  <div class="service finance">
+    <div class="service-content">
+      <h2>Finance<br>Consulting</h2>
+      <p>Strategic finance & compliance advisory</p>
+      <div class="sub">
+        <ul>
+          <li>Audit & Tax</li>
+          <li>Statutory Compliance</li>
+          <li>Financial Consulting</li>
+          <li>Healthcare Consulting</li>
+          <li>Real Estate Advisory</li>
+        </ul>
+        <a class="card-cta" href="#">Book Consultation</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FLOATING CTA -->
+<a href="tel:+919999999999" class="floating-cta">
+  📞 Book a Consultation Call
+</a>
+
+</body>
+</html>
